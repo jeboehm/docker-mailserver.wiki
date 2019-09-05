@@ -1,4 +1,4 @@
-All configuration options can be found in the `.env` file in the root folder of docker-mailserver.
+All configuration variables can be found in the `.env` file in the root folder of docker-mailserver.
 
 | Variable            | Description                                                                  |
 | ------------------- | ---------------------------------------------------------------------------- |
