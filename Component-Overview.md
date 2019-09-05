@@ -1,3 +1,5 @@
+This page gives you an overview about the components that are used in docker-mailserver. The services are defined in ```docker-compose.yml```.
+
 | Servicename | Software                    | Description                                               |
 | ----------- | --------------------------- | --------------------------------------------------------- |
 | db          | MySQL                       | Datastorage for webmail, mail users and their aliases     |
