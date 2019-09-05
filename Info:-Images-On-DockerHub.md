@@ -1,0 +1,10 @@
+| Servicename | URL                                                                            |
+| ----------- | ------------------------------------------------------------------------------ |
+| db          | https://cloud.docker.com/u/jeboehm/repository/docker/jeboehm/mailserver-db     |
+| filter      | https://cloud.docker.com/u/jeboehm/repository/docker/jeboehm/mailserver-filter |
+| mda         | https://cloud.docker.com/u/jeboehm/repository/docker/jeboehm/mailserver-mda    |
+| mta         | https://cloud.docker.com/u/jeboehm/repository/docker/jeboehm/mailserver-mta    |
+| ssl         | https://cloud.docker.com/u/jeboehm/repository/docker/jeboehm/mailserver-ssl    |
+| test        | -                                                                              |
+| virus       | https://cloud.docker.com/u/jeboehm/repository/docker/jeboehm/mailserver-virus  |
+| web         | https://cloud.docker.com/u/jeboehm/repository/docker/jeboehm/mailserver-web    |
