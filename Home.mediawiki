@@ -1,3 +1,0 @@
-Welcome to the docker-mailserver wiki!
-
-__TOC__
