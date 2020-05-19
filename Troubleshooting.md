@@ -6,7 +6,9 @@
 
 # How can I check the log files?
 > bin/production.sh logs -f
+
 > bin/production.sh logs mta
+
 > bin/production.sh logs mda ..
 
 # The mailserver-ssl container is exiting all the time
