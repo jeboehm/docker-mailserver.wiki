@@ -11,7 +11,7 @@ volumes:
   data-virusdb:
 ```
 
-Run `docker volume inspect <name>` to get their real path in the filesystem, or mount them into a different container to get access to their files.
+Run `docker volume inspect <name>` to get their real path in the filesystem, or mount them into a different container to get access to their files. `docker volume ls` will list all existing volumes.
 
 ***
 More information:
