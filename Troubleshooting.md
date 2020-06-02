@@ -13,3 +13,12 @@ bin/production.sh logs mda
 
 # The mailserver-ssl container is exiting all the time
 Not a problem! This container is used to create self-signed certificates. It will exit, if they're already certificates existing.
+
+# Connection errors are popping up
+```
+Problem with dial: dial tcp 172.19.0.7:80: getsockopt: connection refused. Sleeping 1s
+Problem with dial: dial tcp 172.19.0.7:80: getsockopt: connection refused. Sleeping 1s
+Problem with dial: dial tcp 172.19.0.7:80: getsockopt: connection refused. Sleeping 1s
+```
+
+Don't worry if you see these messages after starting up. The services of `docker-mailserver` are depending on each other. It takes up to 2 minutes to start all services and the messages should disappear then.
