@@ -29,4 +29,3 @@ When you think that something takes too much time, then try to figure out which 
 Use `bin/production.sh ps -a` to see the state and health of all services.
 
 All services [except for ssl](https://github.com/jeboehm/docker-mailserver/wiki/Troubleshooting#the-mailserver-ssl-container-is-exiting-all-the-time) should have the state `Up`. Keep an eye up for something like `Up (unhealthy)`, since most of the services are doing healthcheck on their own and should always be in a healthy condition.
- Each service is doing a healthcheck of its own.
