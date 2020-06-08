@@ -3,6 +3,6 @@ If you add a ```-``` (dash) to your email address you can insert any combination
 You are even able to create Sieve rules with these addresses.
 
 ### Examples:
-`user1+friends@example.com`
+`user1-friends@example.com`
 
-`user1+1382@example.com`
+`user1-1382@example.com`
