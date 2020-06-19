@@ -17,3 +17,7 @@ https://dkimvalidator.com/
 https://www.dmarcanalyzer.com/de/dkim-de/dkim-record-check/
 
 https://dmarcian.com/dkim-inspector/
+
+***
+
+PS: Although every test passes, it may fail with `https://mxtoolbox.com/SuperTool.aspx?action=dkim%3adomain-1.tld&run=toolpage`; see [Our DNS system cannot handle long DNS entries and splits them.](https://github.com/jeboehm/docker-mailserver/issues/97#issuecomment-646143758)
