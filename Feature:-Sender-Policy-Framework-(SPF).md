@@ -33,6 +33,6 @@ For the record:
     - The whole sequence was split by my nameservice provider with spaces anyway, each block surrounded by quotes. 
   - In order to check `DKIM`, you have to provide a `signature `. 
     - Some services understand only the first part, conventionally the current year (like https://dmarcian.com/dkim-inspector/), others want the whole sequence (i.e. `2020._domainkey`) or don't care.
-    - Roundcube gives you `2020._domainkey.zzz.tld` -- this will not work. 
+    - Roundcube gives you `2020._domainkey.domain-1.tld` -- this will not work. 
 - `DMARC`
     - Replace your e-mail addresses here.
