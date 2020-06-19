@@ -3,6 +3,12 @@
 docker-mailserver checks incoming mails for valid SPF records. See [this page](https://www.spfwizard.net/) for a guide
 to set up your own domains for SPF.
 
+***
+
+#### Step by step
+
+Suppose you want to serve a buch of domains with `docker-mailserver`, say `domain-1.tld`, `domain-2.tld`, `domain-3.tld` on your machine with IP address `123.234.123.234`.  
+
 Once you have your `spf` string (e.g. `v=spf1 mx a ip4:123.234.123.234/32 a:domain-1.tld a:domain-2.tld a:domain-3.tld -all`), you insert this string as a `TXT` record like such if your nameserver provider has these 4 fields:
 
 | Subdomain | Type | Priority | Target
@@ -44,25 +50,35 @@ For the record:
 
 #### `TLS` and `docker-compose`
 
-In case you have a docker setup served by a (nginx-)proxy to handle `TLS`, this proxy will communicate with the docker containers through a network.
+In case you have a docker setup served by a (nginx-)proxy to handle `TLS`, this proxy will communicate with the docker containers through an external network.
 
-In this case your main domain will not be accessible by `port 81`. The most natural thing to do would be to merge both `docker-compose.yml` files, i.e. `docker-mailserver` and `your-docker-set`. That's okay, but doesn't solve the problem. The proxy must be able to contact the container `web`, and to this end this container needs to have a network instruction.
+In this case your main domain will not be accessible by `port 81`. [Howto: Use The Web Service Behind nginx proxy](https://github.com/jeboehm/docker-mailserver/wiki/Howto:-Use-The-Web-Service-Behind-nginx-proxy) looks promising, but doesn't serve `TLS`. 
 
-If you add a network to `web`, you will get enigmatic errors (see [networks:       - proxy](https://github.com/jeboehm/docker-mailserver/issues/85#issuecomment-638517115)), apparently because the `filter` container will then be replaced by the host IP for some reason, producing errors as a consequence (see [Calling the host](https://github.com/jeboehm/docker-mailserver/issues/85#issuecomment-640727278)).
+The most natural thing to do would be to merge both `docker-compose.yml` files or rather integrate `docker-compose.yml` of `docker-mailserver` into `docker-compose-your-docker-set.yml` of `your-docker-set`. That's okay, but produces a new problem or rather exposes a bug. 
+
+The proxy must be able to contact the container `web`, now being inside `your-docker-set`, through the external network, and to this end this container needs to have a network instruction.
+
+If you add a network (i.e. your external network the proxy communicates with) to `web`, you will get enigmatic errors (see [networks:       - proxy](https://github.com/jeboehm/docker-mailserver/issues/85#issuecomment-638517115)), apparently because the `filter` container will then be replaced by the host IP for some reason, producing errors as a consequence (see [Calling the host](https://github.com/jeboehm/docker-mailserver/issues/85#issuecomment-640727278)).
 
 A workaround can be constructed as follows:
 
 - Use a FQDN running on `port 80` or get yourself a new FQDN (e.g. via [Freenom](https://freenom.com)) 
 - Point this domain (e.g. `mymail.tk`) to the same IP as your main domain
 - Put `mymail.tk` in `.env`
+- Add `mymail.tk` to your `SPF` records in all domains `domain-x.tld` like
+    - v=spf1 mx a ip4:123.234.123.234/32 a:mymail.tk a:domain-1.tld a:domain-2.tld a:domain-3.tld -all
 - Start `docker-mailserver` normally
 - `http://mymail.tk:81` will show the mailmanager
 - `http://mymail.tk:81/webmail` will show **Roundcube**
-- Put `domain-x.tld` in the appropriate `Thunderbird` settings
 
 This way, the mail system is totally separate from your general `TLS` setup served by the proxy and the main docker collection `your-docker-set`.
 
 - `http://mymail.tk` will be served by your proxy
 - This proxy, serving `TLS`, will redirect to `https://mymail.tk`
 - This will generate a certificate error as you have none and never intend to have
+
+#### Thunderbird
+
+- Put `domain-x.tld` in the appropriate `Thunderbird` settings, preferably `IMAP`
+    - STARTTLS, Password normal
 
