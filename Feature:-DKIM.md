@@ -20,4 +20,8 @@ https://dmarcian.com/dkim-inspector/
 
 ***
 
-PS: Although every test passes, it may fail with `https://mxtoolbox.com/SuperTool.aspx?action=dkim%3adomain-1.tld&run=toolpage`; see [Our DNS system cannot handle long DNS entries and splits them.](https://github.com/jeboehm/docker-mailserver/issues/97#issuecomment-646143758)
+PS: Although every test passes, it may fail with 
+
+`https://mxtoolbox.com/SuperTool.aspx?action=dkim%3adomain-1.tld&run=toolpage`
+
+For an explanation of this error see [Our DNS system cannot handle long DNS entries and splits them.](https://github.com/jeboehm/docker-mailserver/issues/97#issuecomment-646143758)
