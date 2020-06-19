@@ -3,7 +3,7 @@
 docker-mailserver checks incoming mails for valid SPF records. See [this page](https://www.spfwizard.net/) for a guide
 to set up your own domains for SPF.
 
-Once you have your spf string (e.g. `v=spf1 mx a ip4:123.234.123.234/32 a:domain-1.tld a:domain-2.tld a:domain-3.tld -all`), you insert this string as a `TXT` record like such if your nameserver provider has these 4 fields:
+Once you have your `spf` string (e.g. `v=spf1 mx a ip4:123.234.123.234/32 a:domain-1.tld a:domain-2.tld a:domain-3.tld -all`), you insert this string as a `TXT` record like such if your nameserver provider has these 4 fields:
 
 | Subdomain | Type | Priority | Target
 | --- | --- | --- | ---
