@@ -13,3 +13,7 @@ More information:
 https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail
 
 https://dkimvalidator.com/
+
+https://www.dmarcanalyzer.com/de/dkim-de/dkim-record-check/
+
+https://dmarcian.com/dkim-inspector/
