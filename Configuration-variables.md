@@ -11,3 +11,4 @@ All configuration variables can be found in the `.env` file in the root folder o
 | ENABLE_FTS          | Enable Dovecot's Full Text Search                                            |
 | CONTROLLER_PASSWORD | Password for accessing the rspamd web interface                              |
 | RECIPIENT_DELIMITER | Change the recipient delimiter (e.g. + or - (default) for local address extension |
+| MYNETWORKS          | IPs that are allowed to relay mails through the server (default: 127.0.0.0/8), seperated by space |
